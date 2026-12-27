@@ -1,4 +1,8 @@
 #!/bin/bash
+if [ ! -f "$1"  ]; then
+	echo "Folosire: ./analyze.sh fisier.log" >&2
+	exit 1
+fi
 echo "Autentificari esuate:"
 grep -c "Failed" "$1"
 echo "Top 5 IP-uri"
