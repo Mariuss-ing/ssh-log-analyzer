@@ -13,17 +13,17 @@ Shows failed logins, top 5 source IPs, targeted usernames and an alert for IPs t
 Example output:
 
 ```
-Autentificari esuate:
+Failed logins:
 4
-Top 5 IP-uri
+Top 5 IPs:
       3 203.0.113.7
       1 198.51.100.4
-Useri incercati:
+Targeted users:
       2 root
       1 test
       1 admin
-Alerte:
-ALERTA: 203.0.113.7 a intrat dupa mai multe esecuri
+Alerts:
+ALERT: 203.0.113.7 logged in and has multiple failed attempts
 ```
 
 ## backup.sh
