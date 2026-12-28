@@ -12,7 +12,8 @@ grep "Failed" "$1" | awk '{print $(NF-5)}' | sort | uniq -c | sort -rn
 suspecti=$(grep "Failed" "$1" | awk '{print $(NF-3)}' | sort | uniq -c |awk '$1 >=3 {print $2}')
 echo "Alerts:"
 for ip in $suspecti; do
-	if grep "Accepted" "$1" | grep -qF "from $ip "; then
-		echo "ALERT: $ip logged in and has multiple failed attempts"
-		fi
-	done
+    useri=$(grep "Accepted" "$1" | grep -F "from $ip " | sed -E 's/.* for (.*) from .*/\1/' | sort -u | paste -sd,)
+    if [ -n "$useri" ]; then
+        echo "ALERT: $ip logged in as $useri and has multiple failed attempts"
+    fi
+done

@@ -23,7 +23,7 @@ Targeted users:
       1 test
       1 admin
 Alerts:
-ALERT: 203.0.113.7 logged in and has multiple failed attempts
+ALERT: 203.0.113.7 logged in as root and has multiple failed attempts
 ```
 
 ## backup.sh
